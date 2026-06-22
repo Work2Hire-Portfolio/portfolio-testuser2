@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>test_user2 | Computer Vision Engineer Portfolio</title>
+  <meta name="description" content="Portfolio of test_user2, an aspiring Computer Vision Engineer with experience in Salesforce development support, QA, automation workflows, SQL-backed defect analysis, Jira, and Postman." />
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --surface: #ffffff;
+      --surface-2: #eef3ff;
+      --text: #172033;
+      --muted: #667085;
+      --primary: #3157ff;
+      --primary-2: #00a7b5;
+      --accent: #ffb84d;
+      --border: #dce5f5;
+      --shadow: 0 22px 70px rgba(21, 37, 92, 0.12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(49, 87, 255, 0.13), transparent 34rem),
+        radial-gradient(circle at 84% 12%, rgba(0, 167, 181, 0.13), transparent 30rem),
+        linear-gradient(180deg, #fbfcff 0%, var(--bg) 42%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(246, 248, 255, 0.82);
+      border-bottom: 1px solid rgba(220, 229, 245, 0.72);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: 0 14px 30px rgba(49, 87, 255, 0.28);
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #475467;
+      font-size: 0.88rem;
+      font-weight: 650;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: rgba(49, 87, 255, 0.08);
+    }
+
+    .hero {
+      padding: 64px 0 38px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(320px, 0.68fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .profile-card,
+    .section-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(220, 229, 245, 0.86);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+    }
+
+    .hero-copy {
+      padding: clamp(28px, 5vw, 52px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(49, 87, 255, 0.11), rgba(0, 167, 181, 0.12));
+      right: -72px;
+      bottom: -90px;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(49, 87, 255, 0.08);
+      color: var(--primary);
+      font-weight: 750;
+      font-size: 0.84rem;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-2);
+      box-shadow: 0 0 0 6px rgba(0, 167, 181, 0.12);
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(2.25rem, 7vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: -0.075em;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-summary {
+      max-width: 720px;
+      color: #475467;
+      font-size: clamp(1rem, 2vw, 1.14rem);
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 0.94rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 16px 30px rgba(49, 87, 255, 0.28);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: #fff;
+      border-color: var(--border);
+    }
+
+    .profile-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile-media {
+      min-height: 280px;
+      border-radius: 24px;
+      background:
+        linear-gradient(135deg, rgba(49, 87, 255, 0.22), rgba(0, 167, 181, 0.18)),
+        #edf3ff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-media::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 1px dashed rgba(255, 255, 255, 0.72);
+      border-radius: 22px;
+    }
+
+    .profile-media img {
+      width: min(176px, 72%);
+      height: min(176px, 72%);
+      object-fit: cover;
+      border-radius: 32px;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 24px 46px rgba(21, 37, 92, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-info {
+      display: grid;
+      gap: 12px;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-line:last-child {
+      border-bottom: 0;
+    }
+
+    .info-line span {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex: 0 0 auto;
+    }
+
+    .info-line strong,
+    .info-line a {
+      color: var(--text);
+      font-weight: 800;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 42px rgba(21, 37, 92, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .section-card {
+      padding: clamp(22px, 4vw, 32px);
+    }
+
+    .section-card h3 {
+      font-size: 1.22rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .section-card p {
+      color: #475467;
+      margin-bottom: 14px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #31405c;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 750;
+      font-size: 0.88rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      padding: 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 18px 44px rgba(21, 37, 92, 0.08);
+    }
+
+    .timeline-date {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .timeline-content h3 {
+      margin-bottom: 4px;
+      font-size: 1.12rem;
+      letter-spacing: -0.025em;
+    }
+
+    .timeline-content .company {
+      color: var(--muted);
+      font-weight: 750;
+      margin-bottom: 12px;
+    }
+
+    .timeline-content ul {
+      display: grid;
+      gap: 9px;
+      padding-left: 18px;
+      color: #475467;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(21, 37, 92, 0.08);
+    }
+
+    .skill-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.04rem;
+      margin-bottom: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .skill-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      font-size: 0.88rem;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .skill-card ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      color: #475467;
+    }
+
+    .skill-card li {
+      display: flex;
+      gap: 8px;
+    }
+
+    .skill-card li::before {
+      content: "•";
+      color: var(--primary-2);
+      font-weight: 900;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: var(--radius-lg);
+      color: #fff;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.22), transparent 20rem),
+        linear-gradient(135deg, #1f2d75 0%, #3157ff 48%, #00a7b5 100%);
+      box-shadow: 0 26px 72px rgba(49, 87, 255, 0.26);
+      overflow: hidden;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.055em;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 680px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .contact-actions .btn {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1f2d75;
+    }
+
+    footer {
+      padding: 34px 0 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 940px) {
+      .hero,
+      .content-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .section-heading p {
+        text-align: left;
+      }
+
+      .stats-grid,
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page,
+      .nav-inner {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+
+      .profile-media {
+        min-height: 220px;
+      }
+
+      .stats-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <div class="brand-mark">t</div>
+        <div class="brand-text">
+          <strong>test_user2</strong>
+          <span>Computer Vision Engineer</span>
+        </div>
+      </a>
+      <div class="nav-links" aria-label="Page links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="page">
+    <section class="hero" aria-label="Portfolio introduction">
+      <div class="hero-copy">
+        <div class="eyebrow">Open to Computer Vision Engineer opportunities</div>
+        <h1>Building reliable systems with a <span class="gradient-text">quality-first engineering mindset.</span></h1>
+        <p class="hero-summary">
+          Aspiring Computer Vision Engineer with professional experience across Salesforce workflows, QA validation, API troubleshooting, SQL-backed defect analysis, and technical documentation. Known for translating requirements into implementation steps, improving response time, and strengthening release quality through structured testing.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:goraanushka05@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://innovit-candidate-documents.s3.ap-south-1.amazonaws.com/resumes/39640e0da9bb4654918eb9a0f4b0da30-Revathi_M_Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+          <a class="btn btn-secondary" href="https://github.com/goraanushka" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile details">
+        <div class="profile-media">
+          <img src="https://innovit-candidate-documents.s3.ap-south-1.amazonaws.com/profile-pics/6bc886e5649e483c9b691bcd8cb64306-logo.png" alt="Profile image for test_user2" />
+        </div>
+        <div class="profile-info">
+          <div class="info-line">
+            <span>Role</span>
+            <strong>Computer Vision Engineer</strong>
+          </div>
+          <div class="info-line">
+            <span>Location</span>
+            <strong>Delhi</strong>
+          </div>
+          <div class="info-line">
+            <span>Email</span>
+            <a href="mailto:goraanushka05@gmail.com">goraanushka05@gmail.com</a>
+          </div>
+          <div class="info-line">
+            <span>Phone</span>
+            <a href="tel:+919636564673">+91 96365 64673</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" aria-label="Impact metrics">
+      <div class="stats-grid">
+        <div class="stat">
+          <strong>120+</strong>
+          <span>Functional, regression, and UAT test cases validated</span>
+        </div>
+        <div class="stat">
+          <strong>30%</strong>
+          <span>Reduction in manual service effort through workflow solutions</span>
+        </div>
+        <div class="stat">
+          <strong>10+</strong>
+          <span>Salesforce automation changes documented and supported</span>
+        </div>
+        <div class="stat">
+          <strong>25%</strong>
+          <span>Improvement in response time through issue remediation</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-heading">
+        <h2>About</h2>
+        <p>A profile shaped by testing discipline, automation support, API debugging, and data-oriented implementation work.</p>
+      </div>
+      <div class="content-grid">
+        <article class="section-card">
+          <h3>Career focus</h3>
+          <p>
+            I am targeting Computer Vision Engineer roles while bringing a foundation in enterprise software delivery, issue diagnosis, requirement documentation, and release validation. My experience has helped me build a structured approach to debugging, testing, and collaborating with engineering teams.
+          </p>
+          <p>
+            I enjoy working on problems where data, system reliability, and clear implementation thinking matter.
+          </p>
+        </article>
+        <article class="section-card">
+          <h3>Strengths</h3>
+          <div class="pill-list" aria-label="Strengths list">
+            <span class="pill">Quality Assurance</span>
+            <span class="pill">Workflow Automation</span>
+            <span class="pill">API Troubleshooting</span>
+            <span class="pill">SQL Defect Analysis</span>
+            <span class="pill">Technical Documentation</span>
+            <span class="pill">Cross-functional Collaboration</span>
+            <span class="pill">Requirement Mapping</span>
+            <span class="pill">Customer 360 Data Models</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="section-heading">
+        <h2>Experience</h2>
+        <p>Enterprise delivery experience at Tata Consultancy Services across Salesforce support and manual testing.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">Aug 2023<br />— Jun 2026</div>
+          <div class="timeline-content">
+            <h3>Salesforce Associate</h3>
+            <div class="company">Tata Consultancy Services (TCS)</div>
+            <ul>
+              <li>Architected Salesforce software development solutions using Flows, Apex basics, and LWC basics for 4+ enterprise workflows, reducing manual service effort by 30%.</li>
+              <li>Unified Data Cloud systems with Customer 360 data streams, data models, and API integration patterns across 3 customer datasets, improving profile readiness by 25%.</li>
+              <li>Remediated software-related issues with Jira, Postman, and cross-functional 5-member engineering teams, improving response time by 25%.</li>
+              <li>Authored technical configurations, implementation processes, and customer requirements for 10+ Salesforce automation changes, increasing adoption across multi-user teams.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-date">Aug 2022<br />— Aug 2023</div>
+          <div class="timeline-content">
+            <h3>Manual Test Engineer</h3>
+            <div class="company">Tata Consultancy Services (TCS)</div>
+            <ul>
+              <li>Validated software development releases through 120+ functional, regression, and UAT test cases, improving enterprise application release quality by 15%.</li>
+              <li>Diagnosed SQL-backed application defects, troubleshot issues, and documented findings for engineering follow-up.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="section-heading">
+        <h2>Skills</h2>
+        <p>Practical tools and competencies drawn from the candidate record.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <h3><span class="skill-icon">01</span> Engineering</h3>
+          <ul>
+            <li>Salesforce Flows</li>
+            <li>Apex basics</li>
+            <li>LWC basics</li>
+            <li>API integration patterns</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="skill-icon">02</span> Data & Systems</h3>
+          <ul>
+            <li>Customer 360 data streams</li>
+            <li>Data Cloud systems</li>
+            <li>Data models</li>
+            <li>SQL-backed defect analysis</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="skill-icon">03</span> Testing & Delivery</h3>
+          <ul>
+            <li>Functional testing</li>
+            <li>Regression testing</li>
+            <li>UAT test cases</li>
+            <li>Release validation</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="skill-icon">04</span> Tools</h3>
+          <ul>
+            <li>Jira</li>
+            <li>Postman</li>
+            <li>Salesforce automation</li>
+            <li>Technical configurations</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="skill-icon">05</span> Collaboration</h3>
+          <ul>
+            <li>Cross-functional engineering teams</li>
+            <li>Customer requirements</li>
+            <li>Implementation processes</li>
+            <li>Adoption support</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="skill-icon">06</span> Role Alignment</h3>
+          <ul>
+            <li>Structured debugging</li>
+            <li>Data-oriented thinking</li>
+            <li>Quality-first delivery</li>
+            <li>Computer Vision Engineer target role</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-card">
+        <div>
+          <h2>Let’s connect.</h2>
+          <p>
+            Available for Computer Vision Engineer opportunities where engineering quality, data workflows, and structured problem-solving are valued.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn" href="mailto:goraanushka05@gmail.com">goraanushka05@gmail.com</a>
+          <a class="btn" href="tel:+919636564673">Call</a>
+          <a class="btn" href="https://github.com/goraanushka" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 test_user2. Portfolio generated from candidate profile data.
+  </footer>
+</body>
+</html>
